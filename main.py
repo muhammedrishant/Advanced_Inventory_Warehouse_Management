@@ -28,17 +28,31 @@ def display_products():
             print(f"Category   : {product['category']}")
             print(f"Price      : {product['price']}")
 
+
 def add_product():
 
     print("\n========== ADD PRODUCT ==========")
 
     product_name = input("Enter product name: ").strip()
-    sku = input("Enter SKU: ").strip()
-    category = input("Enter category: ").strip()
 
-    if not product_name or not sku or not category:
-        print("All fields are required.")
-        return
+    while True:
+
+        sku = input("Enter SKU: ").strip()
+
+        if not sku:
+            print("SKU cannot be empty!")
+            continue
+
+        existing_product = get_product_by_sku(sku)
+
+        if existing_product is not None:
+            print(f"\nSKU {sku} already exists!")
+            print("Please enter another SKU.")
+            continue
+
+        break
+
+    category = input("Enter category: ").strip()
 
     try:
         price = float(input("Enter price: "))
@@ -48,7 +62,7 @@ def add_product():
             return
 
     except ValueError:
-        print("Invalid price. Enter a number.")
+        print("Invalid price. Please enter a number.")
         return
 
     product_id = create_product(
@@ -59,9 +73,10 @@ def add_product():
     )
 
     if product_id is not None:
-        print(f"Product created successfully! ID: {product_id}")
+        print(f"\nProduct created successfully! ID: {product_id}")
+
     else:
-        print("Product creation failed.")
+        print("\nProduct creation failed!")
 
 def search_product():
 
