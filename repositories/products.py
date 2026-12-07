@@ -121,4 +121,33 @@ def update_product(product_id,product_name,category,price):
 
     finally:
         connection.close()
-        
+
+def delete_product(product_id):
+    connection = get_connection()
+
+    if connection is None:
+        return False
+
+    try:
+        with connection.cursor() as cursor:
+            query = """
+                DELETE FROM products 
+                WHERE product_id = %s
+            """
+
+            cursor.execute(query,(product_id,))
+
+            connection.commit()
+
+            if cursor.rowcount > 0:
+                return True
+
+            return False
+
+    except pymysql.MySQLError as e:
+        connection.rollback()
+        print(f'Delete error: {e}')
+        return False
+
+    finally:
+        connection.close()
