@@ -1,73 +1,227 @@
+
 from repositories.products import (
     get_all_products,
     get_product_by_sku,
     create_product,
-    update_product
+    update_product,
+    delete_product
 )
 
-def main():
+def display_products():
 
-    product_name = "VICTUS Laptop"
-    sku = "LAP015"
-    category = "Electronics"
-    price = 72000.0
-
-    existing_product = get_product_by_sku(sku)
-
-    product_id = None
-
-    if existing_product is not None:
-        product_id = existing_product["product_id"]
-        print(f"Product already exists! ID: {product_id}")
-
-    else:
-        product_id = create_product(
-            product_name,
-            sku,
-            category,
-            price
-        )
-
-        if product_id is not None:
-            print(f"Product created successfully! ID: {product_id}")
-        else:
-            print("Product creation failed!")
-
-    print("\n----- PRODUCT LIST -----")
+    print("\n========== PRODUCT LIST ==========")
 
     products = get_all_products()
 
     if products is None:
-        print("Unable to retrieve products")
+        print("Unable to retrieve products.")
 
     elif not products:
-        print("Products not found!")
+        print("No products available.")
 
     else:
         for product in products:
-            print(product)
+            print("-" * 40)
+            print(f"Product ID : {product['product_id']}")
+            print(f"Name       : {product['product_name']}")
+            print(f"SKU        : {product['sku']}")
+            print(f"Category   : {product['category']}")
+            print(f"Price      : {product['price']}")
+
+def add_product():
+
+    print("\n========== ADD PRODUCT ==========")
+
+    product_name = input("Enter product name: ").strip()
+    sku = input("Enter SKU: ").strip()
+    category = input("Enter category: ").strip()
+
+    if not product_name or not sku or not category:
+        print("All fields are required.")
+        return
+
+    try:
+        price = float(input("Enter price: "))
+
+        if price <= 0:
+            print("Price must be greater than zero.")
+            return
+
+    except ValueError:
+        print("Invalid price. Enter a number.")
+        return
+
+    product_id = create_product(
+        product_name,
+        sku,
+        category,
+        price
+    )
 
     if product_id is not None:
+        print(f"Product created successfully! ID: {product_id}")
+    else:
+        print("Product creation failed.")
 
-        updated = update_product(
-            10,
-            "Asus Gaming Laptop",
-            "Electronics",
-            65000.00
-        )
+def search_product():
 
-        if updated:
-            print("\nProduct updated successfully!")
+    print("\n========== SEARCH PRODUCT ==========")
+
+    sku = input("Enter product SKU: ").strip()
+
+    product = get_product_by_sku(sku)
+
+    if product is None:
+        print("Product not found.")
+        return
+
+    print("\nProduct Details")
+    print(f"Product ID : {product['product_id']}")
+    print(f"Name       : {product['product_name']}")
+    print(f"SKU        : {product['sku']}")
+    print(f"Category   : {product['category']}")
+    print(f"Price      : {product['price']}")
+
+def update_product_details():
+
+    print("\n========== UPDATE PRODUCT ==========")
+
+    sku = input("Enter SKU of product: ").strip()
+
+    product = get_product_by_sku(sku)
+
+    if product is None:
+        print("Product not found.")
+        return
+
+    print(f"\nCurrent product: {product['product_name']}")
+
+    product_name = input("Enter new product name: ").strip()
+    category = input("Enter new category: ").strip()
+
+    try:
+        price = float(input("Enter new price: "))
+
+        if price <= 0:
+            print("Price must be greater than zero.")
+            return
+
+    except ValueError:
+        print("Invalid price.")
+        return
+
+    updated = update_product(
+        product['product_id'],
+        product_name,
+        category,
+        price
+    )
+
+    if updated:
+        print("Product updated successfully!")
+    else:
+        print("Product update failed.")
+
+def delete_product_details():
+
+    print("\n========== DELETE PRODUCT ==========")
+
+    sku = input("Enter SKU of product: ").strip()
+
+    product = get_product_by_sku(sku)
+
+    if product is None:
+        print("Product not found.")
+        return
+
+    print(f"Product: {product['product_name']}")
+
+    confirmation = input(
+        "Permanently delete this product? (yes/no): "
+    ).strip().lower()
+
+    if confirmation == "yes":
+
+        deleted = delete_product(product['product_id'])
+
+        if deleted:
+            print("Product deleted successfully!")
         else:
-            print("\nProduct update failed!")
+            print("Deletion failed. The product may be referenced by other records.")
 
-    print("\n----- UPDATED PRODUCT LIST -----")
+    else:
+        print("Deletion cancelled.")
 
-    products = get_all_products()
+def product_menu():
 
-    if products is not None:
-        for product in products:
-            print(product)
+    while True:
 
-if __name__=='__main__':
-    main()
+        print("\n================================")
+        print("       PRODUCT MANAGEMENT")
+        print("================================")
+        print("1. Add Product")
+        print("2. View All Products")
+        print("3. Search Product")
+        print("4. Update Product")
+        print("5. Delete Product")
+        print("0. Back to Main Menu")
+
+        choice = input("\nEnter your choice: ").strip()
+
+        if choice == "1":
+            add_product()
+
+        elif choice == "2":
+            display_products()
+
+        elif choice == "3":
+            search_product()
+
+        elif choice == "4":
+            update_product_details()
+
+        elif choice == "5":
+            delete_product_details()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("Invalid choice. Try again.")
+
+def main_menu():
+
+    while True:
+
+        print("\n==========================================")
+        print("       INVENTORY MANAGEMENT SYSTEM")
+        print("==========================================")
+
+        print("1. Product Management")
+        print("2. Supplier Management")
+        print("3. Warehouse Management")
+        print("4. Inventory Management")
+        print("5. Purchase Order Management")
+        print("6. Sales Order Management")
+        print("7. Stock Movement Management")
+        print("8. User Management")
+        print("9. Reports")
+        print("0. Exit")
+
+        choice = input("\nEnter your choice: ").strip()
+
+        if choice == "1":
+            product_menu()
+
+        elif choice == "0":
+            print("\nThank you for using Inventory Management System!")
+            break
+
+        elif choice in ["2", "3", "4", "5", "6", "7", "8", "9"]:
+            print("This module is not implemented yet.")
+
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main_menu()
