@@ -120,3 +120,33 @@ def update_supplier(suplier_id,supplier_name,email,phone):
 
     finally:
         connection.close()
+
+def deactivate_supplier(supplier_id):
+
+    connection = get_connection()
+
+    if connection is None:
+        return False
+
+    try:
+        with connection.cursor() as cursor:
+
+            query = """
+                UPDATE suppliers
+                SET is_active = FALSE
+                WHERE supplier_id = %s
+                AND is_active = TRUE
+            """
+
+            cursor.execute(query,(supplier_id,))
+            connection.commit()
+
+            return cursor.rowcount > 0
+
+    except pymysql.MySQLError as e:
+        connection.rollback()
+        print(f'Error updating supplier: {e}')
+        return False
+
+    finally:
+        connection.close()
