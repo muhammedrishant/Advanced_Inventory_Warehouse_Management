@@ -85,3 +85,38 @@ def get_supplier_by_id(supplier_id):
 
     finally:
         connection.close()
+
+def update_supplier(suplier_id,supplier_name,email,phone):
+
+    connection = get_connection()
+
+    if connection is None:
+        return False
+
+    try:
+        with connection.cursor(pymysql.cursors.DictCursor) as cursor:
+
+            query = """
+                UPDATE suppliers
+                SET supplier_name = %s,
+                    email = %s,
+                    phone = %s
+                WHERE supplier_id = %s
+            """
+
+            cursor.execute(
+                query,
+                (supplier_name,email,phone,suplier_id)
+            )
+
+            connection.commit()
+
+            return cursor.rowcount > 0
+
+    except pymysql.MySQLError as e:
+        connection.rollback()
+        print(f'Error updating supllier: {e}')
+        return False
+
+    finally:
+        connection.close()
