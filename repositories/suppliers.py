@@ -58,3 +58,30 @@ def create_supplier(supplier_name,email,phone):
 
     finally:
         connection.close()
+
+def get_supplier_by_id(supplier_id):
+
+    connection = get_connection()
+
+    if connection is None:
+        return None
+
+    try:
+        with connection.cursor(pymysql.cursors.DictCursor) as cursor:
+
+            query = """
+                SELECT *
+                FROM suppliers
+                WHERE supplier_id = %s
+            """
+
+            cursor.execute(query,(supplier_id,))
+
+            return cursor.fetchone()
+
+    except pymysql.MySQLError as e:
+        print(f'Error retrieving supplier: {e}')
+        return None
+
+    finally:
+        connection.close()
