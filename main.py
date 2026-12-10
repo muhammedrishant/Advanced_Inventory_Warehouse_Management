@@ -270,5 +270,23 @@ Phone         : {supplier['phone']}
 ------------------------------------
 """)
 
+def add_supplier():
+    print('\n================ADD NEW SUPPLIER=================')
+
+    supplier_name = input('Enter supplier name: ').strip()
+    email = input('Enter email: ').strip()
+    phone = input('Enter phone: ').strip()
+
+    if not supplier_name or not email or not phone:
+        print('All fields are required!')
+        return
+
+    supplier_id = create_supplier(supplier_name,email,phone)
+
+    if supplier_id is not None:
+        print(f'Supplier created successfully ! ID: {supplier_id}')
+    else:
+        print('Failed to create supplier.')
+
 if __name__ == "__main__":
     main_menu()
