@@ -7,6 +7,14 @@ from repositories.products import (
     delete_product
 )
 
+from repositories.suppliers import(
+    get_all_suppliers,
+    get_supplier_by_id,
+    create_supplier,
+    update_supplier,
+    deactivate_supplier
+)
+
 def display_products():
 
     print("\n========== PRODUCT LIST ==========")
@@ -237,6 +245,30 @@ def main_menu():
 
         else:
             print("Invalid choice. Please try again.")
+
+def display_suppliers():
+    suppliers = get_all_suppliers()
+
+    if suppliers is None:
+        print('Unable to retrieve suppliers.')
+        return
+
+    active_suppliers = [s for s in suppliers if s['is_active']]
+
+    if not active_suppliers:
+        print('No active suppliers found.')
+        return
+
+    print("\n========== SUPPLIER LIST ==========")
+
+    for supplier in active_suppliers:
+        print(f"""
+Supplier ID   : {supplier['supplier_id']}
+Supplier Name : {supplier['supplier_name']}
+Email         : {supplier['email']}
+Phone         : {supplier['phone']}
+------------------------------------
+""")
 
 if __name__ == "__main__":
     main_menu()
