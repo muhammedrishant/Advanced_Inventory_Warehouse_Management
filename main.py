@@ -315,5 +315,51 @@ def search_supplier():
     print(f"Email         : {supplier['email']}")
     print(f"Phone         : {supplier['phone']}")
 
+def update_supplier_details():
+    print("\n========== UPDATE SUPPLIER ==========")
+
+    try:
+        supplier_id = int(input("Enter supplier ID: "))
+    except ValueError:
+        print("Invalid supplier ID!")
+        return
+
+    supplier = get_supplier_by_id(supplier_id)
+
+    if supplier is None:
+        print("Supplier not found.")
+        return
+
+    if not supplier['is_active']:
+        print("Cannot update an inactive supplier.")
+        return
+
+    print("\nCurrent Supplier Details:")
+    print(f"Name  : {supplier['supplier_name']}")
+    print(f"Email : {supplier['email']}")
+    print(f"Phone : {supplier['phone']}")
+
+    print("\nEnter new details:")
+
+    supplier_name = input("Enter new name: ").strip()
+    email = input("Enter new email: ").strip()
+    phone = input("Enter new phone: ").strip()
+
+    if not supplier_name or not email or not phone:
+        print("All fields are required!")
+        return
+
+    success = update_supplier(
+        supplier_id,
+        supplier_name,
+        email,
+        phone
+    )
+
+    if success:
+        print("Supplier updated successfully!")
+    else:
+        print("Failed to update supplier.")
+
 if __name__ == "__main__":
     main_menu()
