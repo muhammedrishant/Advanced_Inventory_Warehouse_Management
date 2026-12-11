@@ -361,5 +361,39 @@ def update_supplier_details():
     else:
         print("Failed to update supplier.")
 
+def deactivate_supplier_details():
+    print("\n========== DEACTIVATE SUPPLIER ==========")
+
+    try:
+        supplier_id = int(input("Enter supplier ID: "))
+    except ValueError:
+        print("Invalid supplier ID!")
+        return
+
+    supplier = get_supplier_by_id(supplier_id)
+
+    if supplier is None:
+        print("Supplier not found.")
+        return
+
+    if not supplier['is_active']:
+        print("Supplier is already inactive.")
+        return
+
+    print(f"\nSupplier Name: {supplier['supplier_name']}")
+
+    confirm = input("Are you sure you want to deactivate? (yes/no): ").strip().lower()
+
+    if confirm != "yes":
+        print("Deactivation cancelled.")
+        return
+
+    success = deactivate_supplier(supplier_id)
+
+    if success:
+        print("Supplier deactivated successfully!")
+    else:
+        print("Failed to deactivate supplier.")
+
 if __name__ == "__main__":
     main_menu()
