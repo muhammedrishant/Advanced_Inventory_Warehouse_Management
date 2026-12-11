@@ -288,5 +288,32 @@ def add_supplier():
     else:
         print('Failed to create supplier.')
 
+
+def search_supplier():
+    print("\n========== SEARCH SUPPLIER ==========")
+
+    try:
+        supplier_id = int(input("Enter supplier ID: "))
+    except ValueError:
+        print("Invalid supplier ID! Please enter a number.")
+        return
+
+    supplier = get_supplier_by_id(supplier_id)
+
+    if supplier is None:
+        print("Supplier not found.")
+        return
+
+    if not supplier['is_active']:
+        print("This supplier is inactive.")
+        return
+
+    print("\nSupplier Details")
+    print("-------------------------------")
+    print(f"Supplier ID   : {supplier['supplier_id']}")
+    print(f"Supplier Name : {supplier['supplier_name']}")
+    print(f"Email         : {supplier['email']}")
+    print(f"Phone         : {supplier['phone']}")
+
 if __name__ == "__main__":
     main_menu()
