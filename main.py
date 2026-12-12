@@ -12,7 +12,8 @@ from repositories.suppliers import(
     get_supplier_by_id,
     create_supplier,
     update_supplier,
-    deactivate_supplier
+    deactivate_supplier,
+    activate_supplier
 )
 
 def display_products():
@@ -258,20 +259,24 @@ def display_suppliers():
         print('Unable to retrieve suppliers.')
         return
 
-    active_suppliers = [s for s in suppliers if s['is_active']]
+    # active_suppliers = [s for s in suppliers if s['is_active']]
 
-    if not active_suppliers:
-        print('No active suppliers found.')
-        return
+    # if not active_suppliers:
+    #     print('No active suppliers found.')
+    #     return
 
     print("\n========== SUPPLIER LIST ==========")
 
-    for supplier in active_suppliers:
+    for supplier in suppliers:
+
+        status = 'Active' if supplier['is_active'] else 'Inactive'
+
         print(f"""
 Supplier ID   : {supplier['supplier_id']}
 Supplier Name : {supplier['supplier_name']}
 Email         : {supplier['email']}
 Phone         : {supplier['phone']}
+Status        : {status}
 ------------------------------------
 """)
 
@@ -400,6 +405,32 @@ def deactivate_supplier_details():
     else:
         print("Failed to deactivate supplier.")
 
+def activate_supplier_details():
+    print("\n========== ACTIVATE SUPPLIER ==========")
+
+    try:
+        supplier_id = int(input("Enter supplier ID: "))
+    except ValueError:
+        print("Invalid supplier ID!")
+        return
+
+    supplier = get_supplier_by_id(supplier_id)
+
+    if supplier is None:
+        print("Supplier not found.")
+        return
+
+    if supplier['is_active']:
+        print("Supplier is already active.")
+        return
+
+    success = activate_supplier(supplier_id)
+
+    if success:
+        print("Supplier activated successfully!")
+    else:
+        print("Failed to activate supplier.")
+
 def supplier_menu():
     while True:
         print("\n========== SUPPLIER MANAGEMENT ==========")
@@ -408,7 +439,8 @@ def supplier_menu():
         print("3. Search Supplier")
         print("4. Update Supplier")
         print("5. Deactivate Supplier")
-        print("6. Back to Main Menu")
+        print('6. Activate Supplier')
+        print("7. Back to Main Menu")
 
         choice = input("Enter your choice: ").strip()
 
@@ -427,7 +459,10 @@ def supplier_menu():
         elif choice == "5":
             deactivate_supplier_details()
 
-        elif choice == "6":
+        elif choice == '6':
+            activate_supplier_details()
+
+        elif choice == "7":
             print("Returning to Main Menu...")
             break
 
