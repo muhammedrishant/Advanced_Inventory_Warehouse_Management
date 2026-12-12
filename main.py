@@ -236,6 +236,9 @@ def main_menu():
         if choice == "1":
             product_menu()
 
+        elif choice == '2':
+            supplier_menu()
+
         elif choice == "0":
             print("\nThank you for using Inventory Management System!")
             break
@@ -245,6 +248,8 @@ def main_menu():
 
         else:
             print("Invalid choice. Please try again.")
+
+# ==================================================================
 
 def display_suppliers():
     suppliers = get_all_suppliers()
@@ -394,6 +399,40 @@ def deactivate_supplier_details():
         print("Supplier deactivated successfully!")
     else:
         print("Failed to deactivate supplier.")
+
+def supplier_menu():
+    while True:
+        print("\n========== SUPPLIER MANAGEMENT ==========")
+        print("1. Display All Suppliers")
+        print("2. Add Supplier")
+        print("3. Search Supplier")
+        print("4. Update Supplier")
+        print("5. Deactivate Supplier")
+        print("6. Back to Main Menu")
+
+        choice = input("Enter your choice: ").strip()
+
+        if choice == "1":
+            display_suppliers()
+
+        elif choice == "2":
+            add_supplier()
+
+        elif choice == "3":
+            search_supplier()
+
+        elif choice == "4":
+            update_supplier_details()
+
+        elif choice == "5":
+            deactivate_supplier_details()
+
+        elif choice == "6":
+            print("Returning to Main Menu...")
+            break
+
+        else:
+            print("Invalid choice! Please try again.")
 
 if __name__ == "__main__":
     main_menu()
