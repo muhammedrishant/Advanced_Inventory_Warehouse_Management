@@ -21,6 +21,9 @@ insert into suppliers(supplier_name,email,phone) values
 ('Global Traders','global@gmail.com','9988776655');
 select * from suppliers;
 
+ALTER TABLE suppliers ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT TRUE;
+
+
 -- ======================== Products Table ===============================
 
 create table products(product_id int primary key auto_increment, product_name varchar(100)not null,
