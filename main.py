@@ -259,11 +259,9 @@ def display_suppliers():
         print('Unable to retrieve suppliers.')
         return
 
-    # active_suppliers = [s for s in suppliers if s['is_active']]
-
-    # if not active_suppliers:
-    #     print('No active suppliers found.')
-    #     return
+    if not suppliers:
+        print('No suppliers found.')
+        return
 
     print("\n========== SUPPLIER LIST ==========")
 
