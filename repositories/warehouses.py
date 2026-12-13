@@ -25,3 +25,31 @@ def get_all_warehouses():
 
     finally:
         connection.close()
+
+def create_warehouse(warehouse_name, location):
+    connection = get_connection()
+
+    if connection is None:
+        return None
+
+    try:
+        with connection.cursor() as cursor:
+            query = """
+                INSERT INTO warehouses
+                (warehouse_name,location)
+                VALUES (%s,%s)
+            """
+
+            cursor.execute(query,(warehouse_name,location))
+            connection.commit()
+
+            return cursor.lastrowid
+
+    except pymysql.MySQLError as e:
+        connection.rollback()
+        print(f'Error creating warehouse: {e}')
+        return None
+
+    finally:
+        connection.close()
+        
