@@ -52,4 +52,29 @@ def create_warehouse(warehouse_name, location):
 
     finally:
         connection.close()
+
+def get_warehouse_by_id(warehouse_id):
+    connection = get_connection()
+
+    if connection is None:
+        return None
+
+    try:
+        with connection.cursor(pymysql.cursors.DictCursor) as cursor:
+            query = """
+                SELECT *
+                FROM warehouses
+                where warehouse_id = %s
+            """
+
+            cursor.execute(query,(warehouse_id,))
+
+            return cursor.fetchone()
+
+    except pymysql.MySQLError as e:
+        print(f'Error retrieving warehouse: {e}')
+        return None
+
+    finally:
+        connection.close()
         
